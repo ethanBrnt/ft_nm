@@ -6,7 +6,7 @@
 /*   By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/18 15:39:13 by eburnet           #+#    #+#             */
-/*   Updated: 2026/05/30 13:22:21 by eburnet          ###   ########.fr       */
+/*   Updated: 2026/05/31 16:08:07 by eburnet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void quick_sort_64(Elf64_Sym *sym_table, int *sym_tab_index, int start, int end,
 char find_sym_type_64(Elf64_Sym sym_tab_elem, Elf64_Shdr *s_head_first);
 char find_sym_type_32(Elf32_Sym sym_tab_elem, Elf32_Shdr *s_head_first);
 char *padding_management(int st_value, char type, bool is_32);
-void *parsing_mmaping(int argc, char *argv[]);
+void *parsing_mmaping(int argc, char *filename);
 int find_sym_str_tab_64(void *ptr);
 int find_sym_str_tab_32(void *ptr);
 int sort_print_data_32(void *ptr_e_stroff, int symbol_nbr, void *ptr_e_symoff, Elf32_Shdr *s_head_first);

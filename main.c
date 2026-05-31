@@ -6,7 +6,7 @@
 /*   By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 11:51:06 by eburnet           #+#    #+#             */
-/*   Updated: 2026/05/30 12:55:52 by eburnet          ###   ########.fr       */
+/*   Updated: 2026/05/31 16:25:17 by eburnet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,18 +38,16 @@ char *padding_management(int st_value, char type, bool is_32)
 	return (padding);
 }
 
-void *parsing_mmaping(int argc, char *argv[])
+void *parsing_mmaping(int argc, char *filename)
 {
-	int file_length = 0;
-	char *filename = "a.out";
-	if (argc > 2)
-		return (perror("ft_nm: Too much args"), NULL);
-	if (argc == 2)
+	if (argc < 2)
+		filename = "a.out";
+	else if (argc >= 2)
 	{
-		if (argv[1] == NULL || ft_strncmp(argv[1], "", 1) == 0)
+		if (filename == NULL || ft_strncmp(filename, "", 1) == 0)
 			return (NULL);
 		else
-			filename = argv[1];
+			filename = filename;
 	}
 	int fd_file = open(filename, O_RDONLY);
 	if (fd_file < 0)
@@ -68,7 +66,7 @@ void *parsing_mmaping(int argc, char *argv[])
 		ft_putstr_fd("' is a directory\n", 2);
 		return (NULL);
 	}
-	file_length = fstat_res.st_size;
+	int file_length = fstat_res.st_size;
 	void *ptr = mmap(NULL, file_length, PROT_READ, MAP_PRIVATE, fd_file, 0);
 	if (ptr == MAP_FAILED)
 		return (ft_putstr_fd("ft_nm: mmap failed\n", 2), NULL);
@@ -77,13 +75,29 @@ void *parsing_mmaping(int argc, char *argv[])
 
 int main(int argc, char *argv[])
 {
-	void *ptr = parsing_mmaping(argc, argv);
-	if (ptr == NULL)
-		return (1);
-	Elf64_Ehdr *e_head = (Elf64_Ehdr *)ptr;
-	e_type = e_head->e_type;
-	if (e_head->e_ident[EI_CLASS] == ELFCLASS32)
-		return (find_sym_str_tab_32(ptr));
-	else
-		return (find_sym_str_tab_64(ptr));
+	int ret = 0;
+	for (int i = 0; i < argc - 1; i++)
+	{
+		void *ptr = parsing_mmaping(argc, argv[i+1]);
+		if (ptr == NULL)
+		{
+			ret++;
+			continue;
+		}
+		Elf64_Ehdr *e_head = (Elf64_Ehdr *)ptr;
+		e_type = e_head->e_type;
+		if (argc >= 3)
+			ft_printf("\n%s:\n", argv[i+1]);
+		if (e_head->e_ident[EI_CLASS] == ELFCLASS32)
+		{
+			if (find_sym_str_tab_32(ptr) != 0)
+				ret++;
+		}
+		else
+		{
+			if (find_sym_str_tab_64(ptr) != 0)
+				ret++;
+		}
+	}
+	return (ret);
 }
