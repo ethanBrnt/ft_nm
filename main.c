@@ -6,7 +6,7 @@
 /*   By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 11:51:06 by eburnet           #+#    #+#             */
-/*   Updated: 2026/05/31 16:25:17 by eburnet          ###   ########.fr       */
+/*   Updated: 2026/05/31 16:50:01 by eburnet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,9 +57,17 @@ void *parsing_mmaping(int argc, char *filename)
 		perror("'");
 		return (NULL);
 	}
+	fd_file = open(filename, O_RDONLY | __O_NOFOLLOW);
+	if (fd_file < 0)
+	{
+		ft_putstr_fd("ft_nm: ", 2);
+		ft_putstr_fd(filename, 2);
+		ft_putstr_fd(": no symbols\n", 2);
+		return (NULL);
+	}
 	struct stat fstat_res;
 	fstat(fd_file, &fstat_res);
-	if (!S_ISREG(fstat_res.st_mode))
+	if (!S_ISREG(fstat_res.st_mode) && !S_ISLNK(fstat_res.st_mode))
 	{
 		ft_putstr_fd("ft_nm: Warning: '", 2);
 		ft_putstr_fd(filename, 2);
