@@ -6,7 +6,7 @@
 /*   By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/30 11:58:12 by eburnet           #+#    #+#             */
-/*   Updated: 2026/05/30 13:35:16 by eburnet          ###   ########.fr       */
+/*   Updated: 2026/06/01 15:05:17 by eburnet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,13 +108,13 @@ int find_sym_str_tab_32(void *ptr)
 	int symbol_nbr = s_head_sym->sh_size / s_head_sym->sh_entsize;
 	void *ptr_e_symoff = (char *)ptr + s_head_sym->sh_offset;
 	void *ptr_e_stroff = (char *)ptr + s_head_str->sh_offset;
-	if (sort_print_data_32(ptr_e_stroff, symbol_nbr, ptr_e_symoff, s_head_first) == 1)
+	if (sort_data_32(ptr_e_stroff, symbol_nbr, ptr_e_symoff, s_head_first) == 1)
 		return (1);
 	else
 		return (0);
 }
 
-int sort_print_data_32(void *ptr_e_stroff, int symbol_nbr, void *ptr_e_symoff, Elf32_Shdr *s_head_first)
+int sort_data_32(void *ptr_e_stroff, int symbol_nbr, void *ptr_e_symoff, Elf32_Shdr *s_head_first)
 {
 	Elf32_Sym *sym_table = (Elf32_Sym *)ptr_e_symoff;
 	char *str_table = (char *)ptr_e_stroff;

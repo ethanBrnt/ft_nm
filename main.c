@@ -6,7 +6,7 @@
 /*   By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 11:51:06 by eburnet           #+#    #+#             */
-/*   Updated: 2026/05/31 16:50:01 by eburnet          ###   ########.fr       */
+/*   Updated: 2026/06/01 14:59:56 by eburnet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,3 +109,43 @@ int main(int argc, char *argv[])
 	}
 	return (ret);
 }
+
+
+
+/*
+// -a • -g • -u • -r • -p
+
+TODO
+Parsing des args 
+if -p autour des sorts
+function sort classique et revert deteminer par un if -r
+
+
+RELOU : 
+-a
+--debug-syms
+Afficher tous les symboles, même ceux spécifiques au débogueur ; normalement, ceux-ci ne sont pas listés.
+
+
+CA PASSE:
+-g
+--extern-only
+N'afficher que les symboles externes.
+
+-u
+--undefined-only
+N'afficher que les symboles non définis (ceux externes à chaque fichier objet).
+
+
+EASY:
+// apres le sort commencer a i == siplayable numer et i--;
+-r
+--reverse-sort
+Renverser l'ordre de tri (numérique ou alphabétique) ; commencer par le dernier.
+
+// desactiver le sort
+-p
+--no-sort
+Ne pas trier les symboles, uniquement les afficher dans leur ordre de rencontre.
+
+*/

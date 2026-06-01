@@ -6,7 +6,7 @@
 /*   By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/30 11:57:55 by eburnet           #+#    #+#             */
-/*   Updated: 2026/05/30 13:33:33 by eburnet          ###   ########.fr       */
+/*   Updated: 2026/06/01 15:14:49 by eburnet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,13 +108,36 @@ int find_sym_str_tab_64(void *ptr)
 	int symbol_nbr = s_head_sym->sh_size / s_head_sym->sh_entsize;
 	void *ptr_e_symoff = (char *)ptr + s_head_sym->sh_offset;
 	void *ptr_e_stroff = (char *)ptr + s_head_str->sh_offset;
-	if (sort_print_data_64(ptr_e_stroff, symbol_nbr, ptr_e_symoff, s_head_first) == 1)
+	if (sort_data_64(ptr_e_stroff, symbol_nbr, ptr_e_symoff, s_head_first) == 1)
 		return (1);
 	else
 		return (0);
 }
 
-int sort_print_data_64(void *ptr_e_stroff, int symbol_nbr, void *ptr_e_symoff, Elf64_Shdr *s_head_first)
+int agregate_64(Elf64_Sym *sym_table, char *str_table, int *sym_tab_index, int i, Elf64_Shdr *s_head_first)
+{
+	char *name = str_table + sym_table[sym_tab_index[i]].st_name;
+	if (!name || ft_strlen(name) == 0)
+		return (0);
+	char type = find_sym_type_64(sym_table[sym_tab_index[i]], s_head_first);
+	if (type == 'e')
+		return (0);
+	// if (g == true && (type == 'w'|| if (type >= 'A' && type <= 'Z')))
+		// return (0);
+	// else if (u == true && (type == 'w'|| type == 'u' || type == 'U'))
+		// return (0);
+	char *padding = padding_management(sym_table[sym_tab_index[i]].st_value, type, false);
+	if (!padding)
+		return (free(sym_tab_index), 1);
+	if (type == 'U' || type == 'w')
+		ft_printf("%s %c %s\n", padding, type, name);
+	else
+		ft_printf("%s%x %c %s\n", padding, sym_table[sym_tab_index[i]].st_value, type, name);
+	free(padding);
+	return (0);
+}
+
+int sort_data_64(void *ptr_e_stroff, int symbol_nbr, void *ptr_e_symoff, Elf64_Shdr *s_head_first)
 {
 	Elf64_Sym *sym_table = (Elf64_Sym *)ptr_e_symoff;
 	char *str_table = (char *)ptr_e_stroff;
@@ -130,24 +153,22 @@ int sort_print_data_64(void *ptr_e_stroff, int symbol_nbr, void *ptr_e_symoff, E
 			printable_sym_nbr++;
 		}
 	}
+	// if (p == false)
+	// {
 	quick_sort_64(sym_table, sym_tab_index, 0, printable_sym_nbr - 1, str_table);
 	stable_fix_64(sym_table, sym_tab_index, printable_sym_nbr - 1, str_table);
+	// }
+	// if (r == true)
+	// for (int i = printable_sym_nbr - 1; i >= 0; i--)
+	// {
+	// 	if (agregate_64(sym_table, str_table, sym_tab_index, i, s_head_first) == 1)
+	// 		return (1);
+	// }
+	// else
 	for (int i = 0; i < printable_sym_nbr; i++)
 	{
-		char *name = str_table + sym_table[sym_tab_index[i]].st_name;
-		if (!name || ft_strlen(name) == 0)
-			continue;
-		char type = find_sym_type_64(sym_table[sym_tab_index[i]], s_head_first);
-		if (type == 'e')
-			continue;
-		char *padding = padding_management(sym_table[sym_tab_index[i]].st_value, type, false);
-		if (!padding)
-			return (free(sym_tab_index), 1);
-		if (type == 'U' || type == 'w')
-			ft_printf("%s %c %s\n", padding, type, name);
-		else
-			ft_printf("%s%x %c %s\n", padding, sym_table[sym_tab_index[i]].st_value, type, name);
-		free(padding);
+		if (agregate_64(sym_table, str_table, sym_tab_index, i, s_head_first) == 1)
+			return (1);
 	}
 	free(sym_tab_index);
 	return (0);
