@@ -6,7 +6,7 @@
 #    By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/12 10:38:36 by eburnet           #+#    #+#              #
-#    Updated: 2026/05/30 13:20:42 by eburnet          ###   ########.fr        #
+#    Updated: 2026/06/02 16:53:00 by eburnet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,7 +30,7 @@ $(LIBFT_PATH)/libft.a:
 	make -C $(LIBFT_PATH)
 
 clean:
-	rm *.o
+	rm -f *.o
 	make -C $(LIBFT_PATH) clean
 	
 fclean: clean

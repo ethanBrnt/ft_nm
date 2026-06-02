@@ -6,7 +6,7 @@
 /*   By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/18 15:39:13 by eburnet           #+#    #+#             */
-/*   Updated: 2026/06/01 15:05:17 by eburnet          ###   ########.fr       */
+/*   Updated: 2026/06/02 12:11:01 by eburnet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,17 @@
 #include <stdlib.h>
 
 extern uint16_t e_type;
+extern bool g;
+extern bool p;
+extern bool r;
+extern bool u;
 
 void quick_sort_32(Elf32_Sym *sym_table, int *sym_tab_index, int start, int end, char *str_table);
 void quick_sort_64(Elf64_Sym *sym_table, int *sym_tab_index, int start, int end, char *str_table);
 char find_sym_type_64(Elf64_Sym sym_tab_elem, Elf64_Shdr *s_head_first);
 char find_sym_type_32(Elf32_Sym sym_tab_elem, Elf32_Shdr *s_head_first);
 char *padding_management(int st_value, char type, bool is_32);
-void *parsing_mmaping(int argc, char *filename);
+void *parsing_mmaping(int argc, char *filename, int opt_nbr);
 int find_sym_str_tab_64(void *ptr);
 int find_sym_str_tab_32(void *ptr);
 int sort_data_32(void *ptr_e_stroff, int symbol_nbr, void *ptr_e_symoff, Elf32_Shdr *s_head_first);

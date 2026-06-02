@@ -6,7 +6,7 @@
 /*   By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/30 11:57:55 by eburnet           #+#    #+#             */
-/*   Updated: 2026/06/01 15:14:49 by eburnet          ###   ########.fr       */
+/*   Updated: 2026/06/02 15:34:18 by eburnet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,10 +122,10 @@ int agregate_64(Elf64_Sym *sym_table, char *str_table, int *sym_tab_index, int i
 	char type = find_sym_type_64(sym_table[sym_tab_index[i]], s_head_first);
 	if (type == 'e')
 		return (0);
-	// if (g == true && (type == 'w'|| if (type >= 'A' && type <= 'Z')))
-		// return (0);
-	// else if (u == true && (type == 'w'|| type == 'u' || type == 'U'))
-		// return (0);
+	if (g == true && type != 'w' && !(type >= 'A' && type <= 'Z'))
+		return (0);
+	else if (u == true && type != 'w'&& type != 'u' && type != 'U')
+		return (0);
 	char *padding = padding_management(sym_table[sym_tab_index[i]].st_value, type, false);
 	if (!padding)
 		return (free(sym_tab_index), 1);
@@ -153,22 +153,24 @@ int sort_data_64(void *ptr_e_stroff, int symbol_nbr, void *ptr_e_symoff, Elf64_S
 			printable_sym_nbr++;
 		}
 	}
-	// if (p == false)
-	// {
-	quick_sort_64(sym_table, sym_tab_index, 0, printable_sym_nbr - 1, str_table);
-	stable_fix_64(sym_table, sym_tab_index, printable_sym_nbr - 1, str_table);
-	// }
-	// if (r == true)
-	// for (int i = printable_sym_nbr - 1; i >= 0; i--)
-	// {
-	// 	if (agregate_64(sym_table, str_table, sym_tab_index, i, s_head_first) == 1)
-	// 		return (1);
-	// }
-	// else
-	for (int i = 0; i < printable_sym_nbr; i++)
+	if (p == false)
 	{
-		if (agregate_64(sym_table, str_table, sym_tab_index, i, s_head_first) == 1)
-			return (1);
+		quick_sort_64(sym_table, sym_tab_index, 0, printable_sym_nbr - 1, str_table);
+		stable_fix_64(sym_table, sym_tab_index, printable_sym_nbr - 1, str_table);
+	}
+	if (r == true)
+		for (int i = printable_sym_nbr - 1; i >= 0; i--)
+		{
+			if (agregate_64(sym_table, str_table, sym_tab_index, i, s_head_first) == 1)
+				return (1);
+		}
+	else
+	{
+		for (int i = 0; i < printable_sym_nbr; i++)
+		{
+			if (agregate_64(sym_table, str_table, sym_tab_index, i, s_head_first) == 1)
+				return (1);
+		}
 	}
 	free(sym_tab_index);
 	return (0);
